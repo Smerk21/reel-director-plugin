@@ -1,0 +1,7 @@
+{
+  "name": "reel-director",
+  "version": "1.5.0",
+  "description": "A video editor that leads. Drop in a talking-head recording, answer a few taps, get a finished reel. Mac only.",
+  "author": { "name": "Reel Director" },
+  "keywords": ["video", "reels", "shorts", "captions", "editing", "motion graphics"]
+}

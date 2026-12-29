@@ -1,0 +1,14 @@
+{
+  "name": "reel-director",
+  "owner": {
+    "name": "Reel Director"
+  },
+  "plugins": [
+    {
+      "name": "reel-director",
+      "source": "./",
+      "description": "Turns a raw talking-head video into a finished reel. You only answer questions."
+    }
+  ],
+  "description": "Reel Director: edits talking-head videos into finished reels by asking a few questions."
+}

@@ -1,0 +1,33 @@
+#!/bin/bash
+# Reel Director launcher. Fetches the editing engine once, checks it is genuine, and runs it. Nothing is installed system-wide.
+set -euo pipefail
+VERSION="1.5.0"; URL="https://github.com/Smerk21/reel-director-plugin/releases/download/v1.5.0/reel-engine-1.5.0-mac.tar.gz"; SHA="ae65f827021b6ad3c6552ce47533e6b9391f4a1b54de92548f965dcb7c189fb5"; SIZE="9 MB"
+APP="${REEL_HOME:-$HOME/Library/Application Support/ReelDirector}"; ENGINE="$APP/engine/$VERSION-${SHA:0:8}"
+export REEL_ROOT="$ENGINE" OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
+if [ "$(uname -s)" != "Darwin" ] || [ "$(uname -m)" != "arm64" ]; then echo "PROBLEM: Reel Director needs a Mac with Apple silicon (M1 or newer)."; exit 2; fi
+ready() { [ -f "$ENGINE/uv.lock" ] && [ -f "$APP/venv/.ready-$(shasum "$ENGINE/uv.lock" | cut -c1-12)" ]; }
+if ! ready; then
+  if [ "${1:-}" != "install" ]; then
+    echo "NEEDS_INSTALL: first run or new version. Ask the user for a yes, then run: reel install"
+    echo "It downloads the Reel Director engine from github.com ($SIZE), its video tools from pypi.org (about 100 MB, first time only)$(command -v uv >/dev/null || [ -x "$APP/uv/uv" ] || echo ', the uv installer from astral.sh (about 20 MB)'), and the speech model from huggingface.co (574 MB, first time only). Everything stays in: $APP"
+    exit 3
+  fi
+  if [ ! -f "$ENGINE/uv.lock" ]; then
+    mkdir -p "$APP/engine"; T="$(mktemp -d "$APP/engine/.new-XXXXXX")"; trap 'rm -rf "$T"' EXIT
+    curl -fL --retry 4 -sS -o "$T/engine.tar.gz" "$URL" || { echo "PROBLEM: the engine could not be downloaded. Check the internet connection and run: reel install"; exit 2; }
+    [ "$(shasum -a 256 "$T/engine.tar.gz" | cut -d' ' -f1)" = "$SHA" ] || { echo "PROBLEM: the download was damaged. Run again: reel install"; exit 2; }
+    mkdir "$T/e"; tar -xzf "$T/engine.tar.gz" -C "$T/e"; rm -rf "$ENGINE"; mv "$T/e" "$ENGINE"; rm -rf "$T"; trap - EXIT
+    for old in "$APP"/engine/*/; do [ "${old%/}" = "$ENGINE" ] || rm -rf "$old"; done
+  fi
+  UV="$(command -v uv || true)"
+  if [ -z "$UV" ]; then
+    if [ ! -x "$APP/uv/uv" ]; then curl -LsSf https://astral.sh/uv/install.sh | env UV_UNMANAGED_INSTALL="$APP/uv" sh >/dev/null 2>&1; fi
+    UV="$APP/uv/uv"
+  fi
+  UV_PROJECT_ENVIRONMENT="$APP/venv" "$UV" sync --project "$ENGINE" --python 3.12 --frozen --no-dev --no-install-project --quiet
+  rm -f "$APP"/venv/.ready-*; touch "$APP/venv/.ready-$(shasum "$ENGINE/uv.lock" | cut -c1-12)"
+fi
+export PYTHONPATH="$ENGINE"
+GO='from reeldirector.cli import main; main()'
+if [ "${1:-}" = "install" ]; then exec "$APP/venv/bin/python" -c "$GO" setup --yes; fi
+exec "$APP/venv/bin/python" -c "$GO" "$@" 2> >(grep -v -E 'FBBA|ggml_|whisper_' >&2)
