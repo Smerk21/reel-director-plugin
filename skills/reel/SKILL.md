@@ -32,6 +32,8 @@ If they gave a file, use it. Otherwise run `reel find` and offer what it returns
 
 Run `reel new "<path>"`. It detects English or Hindi/Hinglish by itself; if the transcript is nonsense, run it again with `--lang en` or `--lang hi`. It takes roughly a quarter of the length of the video; run it in the background for videos over 3 minutes. Pass on any `NOTE`.
 
+It also opens a page in their browser where they can watch the edit being built: their recording is heard word by word, then the scenes, captions, graphics and sounds fly into place while you plan. Say it once, in one line: "You can watch me edit in your browser. I'll tell you when there is something to check." It follows your work by itself, turns into the storyboard when that is ready, and shows the finished video at the end, so never open it again or explain it. If they closed it, or ask for it, give them the address after `LIVE`. When you ask something in the chat, the page tells them to look there.
+
 ## 3. Pick the look
 
 Ask only the first time, or when they want a change. Run `reel looks`, show the user the picture at `sheet`, and offer the looks with AskUserQuestion, recommending one that suits what they talk about. Four options fit in one question, so offer the best four and mention the other two in the question.
@@ -46,11 +48,11 @@ Never make the final video before this step. Say in two or three short lines wha
 
 Talk to them the way the page does: "scene", "caption", "graphic", "style". Never say shot, take, layout, trim, params, render or line numbers like L7 to them; say "scene 7".
 
-Run `reel storyboard` **in the background**. It opens a page on their own Mac with a real frame of every scene. Clicking a scene opens four tabs: **Words** (caption, coloured word), **Picture** (who is on screen, graphic, camera), **Cut** (words in or out, another recording of the line, start and end) and **Ask Claude** (a note for you). **Change style** holds the look, caption style, speed, shape and sound effects. It ends by itself when they answer, so wait for that: do not poll, and do not change the plan while it is open. While they look, it already draws the finished scenes quietly in the background. Every edit is saved in the plan already. If the page did not open, give them the address it prints.
+Run `reel storyboard` **in the background**. It opens a page on their own Mac with a real frame of every scene (in the same tab, if they were watching the edit). Clicking a scene opens four tabs: **Words** (caption, coloured word), **Picture** (who is on screen, graphic, camera), **Cut** (words in or out, another recording of the line, start and end) and **Ask Claude** (a note for you). **Change style** holds the look, caption style, speed, shape and sound effects. It ends by itself when they answer, so wait for that: do not poll, and do not change the plan while it is open. While they look, it already draws the finished scenes quietly in the background. Every edit is saved in the plan already. If the page did not open, give them the address it prints.
 
 When it ends, read what it printed:
 - `APPROVED`: the finished video is made in the same run. Go to step 7.
-- `NOTES`: these are the user's requests. Run `reel show` first, because they changed the plan, and keep their edits. Do all notes in one `reel change`, look at `reel stills`, tell them in one line what you did, and run `reel storyboard` again. The page they left open refreshes by itself and marks the scenes you changed.
+- `NOTES`: these are the user's requests. Run `reel show` first, because they changed the plan, and keep their edits. Do all notes in one `reel change`, look at `reel stills`, tell them in one line what you did, and run `reel storyboard` again. The page they left open shows your changes flying in, then the scenes again, and marks the ones you changed.
 - `CLOSED`: ask with AskUserQuestion: **Open it again** / **Finish it as it is** / **Leave it for later**.
 - `THE USER CHANGED`: learn from it. When a correction will always apply (a name's spelling, "never use red", "captions bigger"), save it: `reel profile names="Claude, Smerk"` or `reel profile notes="no graphics in the first line"`. Read `notes` before planning.
 
