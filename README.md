@@ -7,7 +7,7 @@ Reel Director is a plugin for Claude that edits talking-head videos: it cuts mis
 **You need**
 - A Mac with an M1 chip or newer, and about 3 GB of free space
 - A Claude plan that includes Claude Code
-- No key. Early access is free until 2 January 2027. After that this version stops editing and Reel Director becomes a paid product
+- No key. Early access is free until 31 January 2027. After that this version stops editing and Reel Director becomes a paid product
 
 ## Install
 **In the Claude app**

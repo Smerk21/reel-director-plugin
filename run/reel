@@ -1,7 +1,7 @@
 #!/bin/bash
 # Reel Director launcher. Fetches the editing engine once, checks it is genuine, and runs it. Nothing is installed system-wide.
 set -euo pipefail
-VERSION="1.7.0"; URL="https://github.com/Smerk21/reel-director-plugin/releases/download/v1.7.0/reel-engine-1.7.0-mac.tar.gz"; SHA="98ce9e2d53cecd56e8d3fbdc368a41f148abc8b2f5a17615b171445f33b75627"; SIZE="10 MB"
+VERSION="1.9.0"; URL="https://github.com/Smerk21/reel-director-plugin/releases/download/v1.9.0/reel-engine-1.9.0-mac.tar.gz"; SHA="b9a2fcacef80d408bf3f150dd897d8fc272d527d96d9acaad60ce5f91fc296e8"; SIZE="10 MB"
 APP="${REEL_HOME:-$HOME/Library/Application Support/ReelDirector}"; ENGINE="$APP/engine/$VERSION-${SHA:0:8}"
 export REEL_ROOT="$ENGINE" OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
 if [ "$(uname -s)" != "Darwin" ] || [ "$(uname -m)" != "arm64" ]; then echo "PROBLEM: Reel Director needs a Mac with Apple silicon (M1 or newer)."; exit 2; fi

@@ -36,7 +36,7 @@ It also opens a page in their browser where they can watch the edit being built:
 
 ## 3. Pick the look
 
-Ask only the first time, or when they want a change. Run `reel looks`, show the user the picture at `sheet`, and offer the looks with AskUserQuestion, recommending one that suits what they talk about. Four options fit in one question, so offer the best four and mention the other two in the question.
+Ask only the first time, or when they want a change. Run `reel looks`, show the user the picture at `sheet`, and offer the looks with AskUserQuestion, recommending one that suits what they talk about. Four options fit in one question, so offer the best four and say in the question that the picture shows all eleven and they can name any other.
 
 ## 4. Plan the edit (your real work, done silently)
 
@@ -44,11 +44,11 @@ Run `reel guide` once per session, while `reel new` is still working. It prints 
 
 ## 6. The storyboard: they see every scene and fix what is wrong
 
-Never make the final video before this step. Say in two or three short lines what you cut and what you added, mention anything you were unsure of (a name's spelling, a take), and tell them: "Your video is opening in your browser so you can check it. Click any scene that looks wrong. When it all looks right, press Make my video."
+Never make the final video before this step. Say in two or three short lines what you cut and what you added, mention anything you were unsure of (a name's spelling, a take), and tell them: "Your video is opening in your browser so you can check it. Click anything on the timeline to change it. When it all looks right, press Make my video."
 
 Talk to them the way the page does: "scene", "caption", "graphic", "style". Never say shot, take, layout, trim, params, render or line numbers like L7 to them; say "scene 7".
 
-Run `reel storyboard` **in the background**. It opens a page on their own Mac with a real frame of every scene (in the same tab, if they were watching the edit). Clicking a scene opens four tabs: **Words** (caption, coloured word), **Picture** (who is on screen, graphic, camera), **Cut** (words in or out, another recording of the line, start and end) and **Ask Claude** (a note for you). **Change style** holds the look, caption style, speed, shape and sound effects. It ends by itself when they answer, so wait for that: do not poll, and do not change the plan while it is open. While they look, it already draws the finished scenes quietly in the background. Every edit is saved in the plan already. If the page did not open, give them the address it prints.
+Run `reel storyboard` **in the background**. It opens a page on their own Mac with the real timeline of the reel (in the same tab, if they were watching the edit). They click a caption, a graphic, the camera, their voice or a scene and its controls open; every change flies into place on the timeline. Dragging a scene moves it, and **All scenes** shows every scene side by side. The controls have four tabs: **Words** (caption, coloured word), **Picture** (who is on screen, graphic, camera), **Cut** (words in or out, another recording of the line, start and end) and **Ask Claude** (a note for you). **Change style** holds the look, caption style, speed, shape and sound effects. It ends by itself when they answer, so wait for that: do not poll, and do not change the plan while it is open. While they look, it already draws the finished scenes quietly in the background. Every edit is saved in the plan already. If the page did not open, give them the address it prints.
 
 When it ends, read what it printed:
 - `APPROVED`: the finished video is made in the same run. Go to step 7.
@@ -61,6 +61,8 @@ If they would rather tell you the changes in the chat, that is fine: `reel chang
 ## 7. Finish
 
 After `APPROVED`, the storyboard prints `DONE <file>` by itself. If they say yes in the chat instead, or choose "Finish it as it is", run `reel final`. `NOT READY` or `PROBLEM`: repair with `reel change` and run `reel final`; only changed scenes are drawn again. Send the file, say how long it is, and stop. Next time, start at step 2.
+
+The finished reel stays open in their browser. They can click its timeline, change something and press Make my video again without you. If they left notes there, they come back and say "read my notes": run `reel show`, do every `NOTE FROM USER` in one `reel change`, and go back to step 6. If they ask for changes in the chat instead, just use `reel change`; it closes their page safely and keeps what they changed.
 
 ## If the footage is weak
 
